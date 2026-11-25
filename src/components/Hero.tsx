@@ -14,7 +14,7 @@ export function Hero() {
     <>
       <section
         aria-labelledby="hero-title"
-        className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pb-10 pt-24 sm:pb-14 sm:pt-28"
+        className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pb-10 pt-24 sm:pb-14 sm:pt-28 md:min-h-[82svh]"
       >
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-orbit absolute -right-32 top-20 h-80 w-80 rounded-full border border-[var(--border)] sm:right-[8%] sm:top-24 sm:h-[28rem] sm:w-[28rem]" />
@@ -77,10 +77,10 @@ export function Hero() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className="intro-section relative flex scroll-mt-24 items-center overflow-hidden py-24 sm:py-32"
+        className="intro-section relative flex scroll-mt-24 items-center overflow-hidden py-14 sm:py-20"
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="intro-layout relative grid gap-8 border-y border-[var(--border)] py-10 sm:py-14 lg:grid-cols-[0.7fr_2fr] lg:gap-16 lg:py-16">
+          <div className="intro-layout relative grid gap-8 border-y border-[var(--border)] py-8 sm:py-10 lg:grid-cols-[0.7fr_2fr] lg:gap-16 lg:py-12">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, scale: 0.82, x: -18 }}
               whileInView={{ opacity: 1, scale: 1, x: 0 }}
@@ -101,10 +101,13 @@ export function Hero() {
               className="max-w-3xl self-center"
             >
               <h2 id="intro-title" className="max-w-2xl text-3xl leading-tight tracking-[-0.035em] text-[var(--foreground)] sm:text-4xl md:text-5xl">
-                I build machine-learning tools and web applications.
+                I turn practical problems into useful software.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg">
-                My work spans computer vision, language models, and full-stack development.
+                I’m Shivanandh, an AI/ML engineer and full-stack developer. My work spans machine learning, computer vision, and web applications—from oil-spill detection in satellite imagery to a multilingual mental health support project.
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg">
+                I enjoy working across the whole process: understanding the problem, building the model or application, and shaping an interface that makes the result clear and usable.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
