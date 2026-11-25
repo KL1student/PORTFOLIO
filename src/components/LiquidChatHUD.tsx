@@ -54,6 +54,11 @@ type SpeechWindow = Window & {
   webkitSpeechRecognition?: RecognitionConstructor;
 };
 
+export interface LiquidChatHUDProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
 function findProjectFromQuery(query: string) {
   const normalized = query.toLowerCase();
   return Object.values(projectsData).find((project) =>
@@ -152,11 +157,10 @@ function getResponse(query: string, project: (typeof projectsData)[string] | und
   };
 }
 
-export function LiquidChatHUD() {
+export function LiquidChatHUD({ isOpen, onClose }: LiquidChatHUDProps) {
   const pathname = usePathname();
   const router = useRouter();
   const activeProject = Object.values(projectsData).find((project) => pathname === `/project/${project.id}`);
-  const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatEntry[]>([]);
@@ -166,13 +170,6 @@ export function LiquidChatHUD() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<BrowserRecognition | null>(null);
   const messageSequence = useRef(0);
-  const cta = activeProject
-    ? [...activeProject.caseStudy.techStack.flatMap((group) => group.tools), activeProject.badge]
-      .some((technology) => /ai|ml|vision|pytorch|tensorflow|gemini|unet/i.test(technology))
-      ? `Ask about ${activeProject.title.split(":")[0]}’s model or pipeline`
-      : `Curious how ${activeProject.title.split(":")[0]} works?`
-    : "Want to know more about my work?";
-
   useEffect(() => {
     if (isOpen && !isMinimized) messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isOpen, isMinimized]);
@@ -183,7 +180,7 @@ export function LiquidChatHUD() {
   }, []);
 
   const navigate = (href: string) => {
-    setIsOpen(false);
+    closeAssistant();
     if (href.startsWith("/#") && pathname === "/") {
       const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
       document.querySelector(href.slice(1))?.scrollIntoView({ behavior });
@@ -196,6 +193,14 @@ export function LiquidChatHUD() {
     if (!voiceEnabled || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  };
+
+  const closeAssistant = () => {
+    if (isListening) recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    setIsListening(false);
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    onClose();
   };
 
   const sendMessage = (value = input) => {
@@ -233,10 +238,18 @@ export function LiquidChatHUD() {
     recognition.maxAlternatives = 1;
     recognition.onresult = (event) => sendMessage(event.results[0]?.[0]?.transcript ?? "");
     recognition.onerror = () => setNotice("Voice input could not start. You can type your question instead.");
-    recognition.onend = () => setIsListening(false);
+    recognition.onend = () => {
+      recognitionRef.current = null;
+      setIsListening(false);
+    };
     recognitionRef.current = recognition;
-    setIsListening(true);
-    recognition.start();
+    try {
+      recognition.start();
+      setIsListening(true);
+    } catch {
+      recognitionRef.current = null;
+      setNotice("Voice input could not start. You can type your question instead.");
+    }
   };
 
   const suggestions = activeProject
@@ -245,19 +258,6 @@ export function LiquidChatHUD() {
 
   return (
     <>
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label={cta}
-          className="fixed bottom-5 right-4 z-50 inline-flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left text-xs font-semibold text-[var(--foreground)] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-[0.98] sm:bottom-6 sm:right-6"
-        >
-          <Bot className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-          <span className="truncate">{cta}</span>
-          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--foreground-muted)]" aria-hidden="true" />
-        </button>
-      )}
-
       {isOpen && (
         <section
           aria-label="Liquid portfolio assistant"
@@ -280,7 +280,7 @@ export function LiquidChatHUD() {
               <button type="button" onClick={() => setIsMinimized((minimized) => !minimized)} aria-label={isMinimized ? "Expand guide" : "Minimize guide"} className="rounded-md p-2 text-[var(--foreground-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--accent)]">
                 <ChevronDown className={`h-4 w-4 transition-transform ${isMinimized ? "rotate-180" : ""}`} />
               </button>
-              <button type="button" onClick={() => setIsOpen(false)} aria-label="Close guide" className="rounded-md p-2 text-[var(--foreground-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--accent)]">
+              <button type="button" onClick={closeAssistant} aria-label="Close guide" className="rounded-md p-2 text-[var(--foreground-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--accent)]">
                 <X className="h-4 w-4" />
               </button>
             </div>

@@ -66,7 +66,7 @@ export function ContactForm() {
               <Mail className="w-3.5 h-3.5" />
               <span>Get In Touch</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
               Let&apos;s Build Something Intelligent Together.
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-8">

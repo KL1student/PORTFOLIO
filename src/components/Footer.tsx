@@ -7,8 +7,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Left Column: Brand & Copyright */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="flex items-center gap-2 mb-1.5">
+          <div className="flex items-center text-center md:text-left">
+            <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-md bg-[var(--accent)] flex items-center justify-center text-[var(--accent-foreground)] text-[10px] font-bold">
                 SV
               </div>
@@ -16,9 +16,6 @@ export function Footer() {
                 Shivanandh V
               </span>
             </div>
-            <p className="text-xs text-[var(--text-tertiary)] font-mono">
-              AI/ML + Software Developer
-            </p>
           </div>
 
           {/* Center Column: Social Links */}
@@ -53,7 +50,7 @@ export function Footer() {
 
         {/* Bottom Micro Info */}
         <div className="mt-8 pt-6 border-t border-[var(--border-glass)] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-[var(--text-tertiary)]">
-          <div>© {new Date().getFullYear()} Shivanandh V. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} Shivanandh V</div>
           <div className="flex items-center gap-2">
             <span>Chattanchal · Kasaragod · Kerala, India</span>
           </div>

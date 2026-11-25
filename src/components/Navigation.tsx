@@ -11,12 +11,31 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    let frame: number | null = null;
+    const updateScrollState = () => {
+      frame = null;
+      const nextScrolled = window.scrollY > 20;
+      setScrolled((current) => current === nextScrolled ? current : nextScrolled);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateScrollState);
+    };
+    updateScrollState();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { label: "About", href: "/#about" },
@@ -48,19 +67,15 @@ export function Navigation() {
           <div className="w-9 h-9 rounded-md bg-[var(--foreground)] flex items-center justify-center text-[var(--background)] font-semibold text-sm tracking-tighter group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-foreground)] transition-colors">
             SV
           </div>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
               Shivanandh V
-            </span>
-            <span className="text-[11px] font-mono text-[var(--text-tertiary)] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              AI/ML + Software Developer
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-5">
+        <div className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -90,7 +105,7 @@ export function Navigation() {
           {/* Theme Switcher */}
           <button
             onClick={toggleTheme}
-            aria-label="Toggle Theme"
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               className="w-9 h-9 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--foreground-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all"
           >
             {theme === "dark" ? (
@@ -112,8 +127,10 @@ export function Navigation() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            className="md:hidden w-9 h-9 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--foreground-secondary)]"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            className="lg:hidden w-9 h-9 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--foreground-secondary)]"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -122,7 +139,7 @@ export function Navigation() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-4 pt-3 pb-5 mt-2 bg-[var(--bg-body)]/95 border-b border-[var(--border-glass)] backdrop-blur-2xl">
+        <div id="mobile-navigation" className="lg:hidden px-4 pt-3 pb-5 mt-2 bg-[var(--bg-body)]/95 border-b border-[var(--border-glass)] backdrop-blur-2xl">
           <div className="flex flex-col gap-1.5">
             {navLinks.map((link) => (
               <Link

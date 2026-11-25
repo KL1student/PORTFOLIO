@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { projectsData } from "@/data/projects";
-import { ArrowLeft } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import { ImpactMetrics } from "@/components/ImpactMetrics";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
@@ -14,6 +14,17 @@ export async function generateStaticParams() {
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
+}
+
+function SectionHeading({ number, title, id }: { number: string; title: string; id?: string }) {
+  return (
+    <div className="mb-5 flex items-center gap-3">
+      <span className="font-mono text-xs font-semibold text-[var(--accent)]">{number}</span>
+      <h2 id={id} className="text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl">
+        {title}
+      </h2>
+    </div>
+  );
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -30,143 +41,175 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const prevProject = projectsData[projectKeys[(currentIndex - 1 + projectKeys.length) % projectKeys.length]];
 
   return (
-    <div className="pt-28 pb-16 min-h-screen flex flex-col justify-between">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        {/* Back Link */}
-        <div className="mb-8">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-sm text-[var(--foreground-secondary)] hover:text-[var(--accent)] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to projects</span>
-          </Link>
-        </div>
+    <div className="flex min-h-screen flex-col justify-between pb-12 pt-28">
+      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/#projects"
+          className="mb-7 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[var(--foreground-secondary)] transition-colors hover:text-[var(--accent)]"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          All projects
+        </Link>
 
-        {/* Hero Header */}
-        <header className="mb-10 border-b border-[var(--border)] pb-9">
-          <p className="mb-3 text-sm font-semibold text-[var(--accent)]">{project.badge}</p>
-
-          <h1 className="text-3xl leading-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl mb-4">
-            {project.title}
-          </h1>
-
-          <p className="text-base sm:text-lg text-[var(--foreground-secondary)] leading-relaxed max-w-4xl mb-7">
-            {project.tagline}
-          </p>
-
-          {/* Action Links */}
-          <div className="flex flex-wrap items-center gap-3">
+        <header className="project-hero relative mb-8 overflow-hidden rounded-[1.5rem] border border-[var(--border)] p-6 sm:rounded-[2rem] sm:p-10 lg:p-12">
+          <div className="project-hero-orbit pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full border border-[var(--border-active)] sm:-right-8 sm:h-96 sm:w-96" aria-hidden="true" />
+          <div className="relative max-w-4xl">
+            <p className="mb-4 inline-flex rounded-full border border-[var(--border-active)] bg-[var(--surface)]/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)] sm:text-xs">
+              {project.badge}
+            </p>
+            <h1 className="max-w-4xl break-words text-[clamp(2rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--foreground)]">
+              {project.title}
+            </h1>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg">
+              {project.tagline}
+            </p>
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-md bg-[var(--accent)] text-[var(--accent-foreground)] text-sm font-semibold hover:brightness-95 transition-all flex items-center gap-2"
+              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-foreground)] transition-transform hover:-translate-y-0.5"
             >
-              <GithubIcon className="w-4 h-4" />
-              <span>{project.githubLabel}</span>
+              <GithubIcon className="h-4 w-4" aria-hidden="true" />
+              {project.githubLabel}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
-
           </div>
         </header>
 
-        {/* Impact Metrics Row */}
-        <div id="metrics" className="mb-10">
+        <section id="metrics" aria-label="Project details" className="mb-12">
           <ImpactMetrics project={project} />
-        </div>
+        </section>
 
-        <div className="divide-y divide-[var(--border)]">
-            <section id="overview" className="grid gap-8 py-8 md:grid-cols-2">
-              <div>
-                <h2 className="mb-3 text-2xl text-[var(--foreground)]">Project Overview</h2>
-                <p className="leading-relaxed text-[var(--foreground-secondary)]">{project.caseStudy.overview}</p>
-              </div>
-              <div>
-                <h2 className="mb-3 text-2xl text-[var(--foreground)]">Problem</h2>
-                <p className="leading-relaxed text-[var(--foreground-secondary)]">{project.caseStudy.problem}</p>
-              </div>
-              <div className="md:col-span-2">
-                <h2 className="mb-3 text-2xl text-[var(--foreground)]">My Contribution</h2>
-                <p className="max-w-4xl leading-relaxed text-[var(--foreground-secondary)]">{project.caseStudy.contribution}</p>
-              </div>
-            </section>
+        <div className="space-y-12 sm:space-y-16">
+          <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24">
+            <SectionHeading id="overview-title" number="01" title="Overview" />
+            <div className="grid gap-4 md:grid-cols-2">
+              <article className="apple-card p-5 sm:p-7">
+                <h3 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+                  The project
+                </h3>
+                <p className="leading-relaxed text-[var(--foreground-secondary)]">
+                  {project.caseStudy.overview}
+                </p>
+              </article>
+              <article className="apple-card p-5 sm:p-7">
+                <h3 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+                  The problem
+                </h3>
+                <p className="leading-relaxed text-[var(--foreground-secondary)]">
+                  {project.caseStudy.problem}
+                </p>
+              </article>
+              <article className="project-contribution-card md:col-span-2 rounded-2xl border border-[var(--border-active)] p-5 sm:p-7">
+                <h3 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+                  My contribution
+                </h3>
+                <p className="max-w-4xl leading-relaxed text-[var(--foreground-secondary)]">
+                  {project.caseStudy.contribution}
+                </p>
+              </article>
+            </div>
+          </section>
 
-            <section id="implementation" className="py-8">
-              <h2 className="mb-5 text-2xl text-[var(--foreground)]">Technical Implementation</h2>
-              <dl className="grid gap-x-10 md:grid-cols-2">
-                {project.caseStudy.implementation.map((item) => (
-                  <div key={item.area} className="border-t border-[var(--border)] py-4">
-                    <dt className="mb-1 text-sm font-semibold text-[var(--foreground)]">{item.area}</dt>
-                    <dd className="text-sm leading-relaxed text-[var(--foreground-secondary)]">{item.details}</dd>
+          <section id="implementation" aria-labelledby="implementation-title" className="scroll-mt-24">
+            <SectionHeading id="implementation-title" number="02" title="How it works" />
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {project.caseStudy.implementation.map((item, index) => (
+                <div
+                  key={item.area}
+                  className="apple-card flex gap-4 p-5 sm:p-6"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] font-mono text-xs font-semibold text-[var(--accent)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <dt className="mb-2 font-semibold text-[var(--foreground)]">{item.area}</dt>
+                    <dd className="text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                      {item.details}
+                    </dd>
                   </div>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section id="features" aria-labelledby="features-title" className="grid scroll-mt-24 gap-5 lg:grid-cols-2">
+            <div className="apple-card p-5 sm:p-7">
+              <SectionHeading id="features-title" number="03" title="Features" />
+              <ul className="space-y-3">
+                {project.caseStudy.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
                 ))}
-              </dl>
-            </section>
+              </ul>
+            </div>
+            <div id="challenges" className="scroll-mt-24">
+              <SectionHeading number="04" title="Challenges" />
+              <ProjectChallenges project={project} />
+            </div>
+          </section>
 
-            <section id="features" className="grid gap-8 py-8 md:grid-cols-2">
-              <div>
-                <h2 className="mb-4 text-2xl text-[var(--foreground)]">Features</h2>
-                <ul className="space-y-2 text-sm text-[var(--foreground-secondary)]">
-                  {project.caseStudy.features.map((feature) => (
-                    <li key={feature} className="flex gap-3">
-                      <span className="text-[var(--accent)]" aria-hidden="true">•</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div id="challenges">
-                <h2 className="mb-3 text-2xl text-[var(--foreground)]">Challenges &amp; Solutions</h2>
-                <ProjectChallenges project={project} />
-              </div>
-            </section>
-
-            <section id="architecture" className="py-8">
-              <h2 className="mb-4 text-2xl text-[var(--foreground)]">Architecture</h2>
-              <p className="mb-5 max-w-4xl text-sm leading-relaxed text-[var(--foreground-secondary)]">{project.archDesc}</p>
+          <section id="architecture" aria-labelledby="architecture-title" className="scroll-mt-24">
+            <SectionHeading id="architecture-title" number="05" title="Architecture" />
+            <div className="apple-card p-4 sm:p-6">
+              <p className="mb-5 max-w-4xl leading-relaxed text-[var(--foreground-secondary)]">
+                {project.archDesc}
+              </p>
               <ArchitectureDiagram project={project} />
-            </section>
+            </div>
+          </section>
 
-            <section id="technology-stack" className="py-8">
-              <h2 className="mb-5 text-2xl text-[var(--foreground)]">Technology Stack</h2>
-              <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-                {project.caseStudy.techStack.map((group) => (
-                  <div key={group.category} className="border-t border-[var(--border)] py-4">
-                    <h3 className="mb-2 text-sm font-semibold text-[var(--foreground)]">{group.category}</h3>
-                    <p className="text-sm leading-relaxed text-[var(--foreground-secondary)]">{group.tools.join(" · ")}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+          <section id="technology-stack" aria-labelledby="technology-title" className="scroll-mt-24">
+            <SectionHeading id="technology-title" number="06" title="Technology" />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {project.caseStudy.techStack.map((group) => (
+                <article key={group.category} className="apple-card p-5">
+                  <h3 className="mb-4 text-sm font-semibold text-[var(--foreground)]">{group.category}</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.tools.map((tool) => (
+                      <li
+                        key={tool}
+                        className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)]/65 px-3 py-1.5 text-xs leading-4 text-[var(--foreground-secondary)]"
+                      >
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
 
-        {/* Next / Prev Project Navigation */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[var(--border-glass)] mb-16">
+        <nav aria-label="Other projects" className="mt-14 grid gap-3 border-t border-[var(--border)] pt-6 sm:grid-cols-2">
           <Link
             href={`/project/${prevProject.id}`}
-            className="apple-card p-5 hover:border-cyan-500/30 transition-all text-left group"
+            className="apple-card group flex min-h-24 items-center gap-4 p-5"
           >
-            <div className="text-[10px] font-mono text-[var(--text-tertiary)] uppercase">
-              ← Previous Case Study
-            </div>
-            <div className="text-sm font-bold text-[var(--text-primary)] mt-1 group-hover:text-cyan-400 transition-colors">
-              {prevProject.title}
-            </div>
+            <ChevronLeft className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="block text-xs text-[var(--foreground-muted)]">Previous project</span>
+              <span className="mt-1 block break-words font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
+                {prevProject.title}
+              </span>
+            </span>
           </Link>
-
           <Link
             href={`/project/${nextProject.id}`}
-            className="apple-card p-5 hover:border-cyan-500/30 transition-all text-right group"
+            className="apple-card group flex min-h-24 items-center justify-end gap-4 p-5 text-right"
           >
-            <div className="text-[10px] font-mono text-[var(--text-tertiary)] uppercase">
-              Next Case Study →
-            </div>
-            <div className="text-sm font-bold text-[var(--text-primary)] mt-1 group-hover:text-cyan-400 transition-colors">
-              {nextProject.title}
-            </div>
+            <span className="min-w-0">
+              <span className="block text-xs text-[var(--foreground-muted)]">Next project</span>
+              <span className="mt-1 block break-words font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
+                {nextProject.title}
+              </span>
+            </span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
           </Link>
-        </div>
-      </div>
+        </nav>
+      </main>
 
       <Footer />
     </div>

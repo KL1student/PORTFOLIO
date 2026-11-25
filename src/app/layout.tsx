@@ -4,7 +4,7 @@ import "@/styles/globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
 import { CommandPalette } from "@/components/CommandPalette";
-import { LiquidChatHUD } from "@/components/LiquidChatHUD";
+import { ChatAssistantLauncher } from "@/components/ChatAssistantLauncher";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -50,7 +50,7 @@ export default function RootLayout({
           {/* Main Application Container */}
           <main id="top" className="relative z-10">{children}</main>
 
-          <LiquidChatHUD />
+          <ChatAssistantLauncher />
 
           {/* Global Spotlight ⌘K Command Palette */}
           <CommandPalette />

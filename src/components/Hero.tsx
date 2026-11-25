@@ -2,93 +2,129 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Download, FileText } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./Icons";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
-  const enter = (delay: number) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 14, filter: "blur(5px)" },
-    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-    transition: { duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : delay }
-  });
+  const reveal = reduceMotion
+    ? { initial: false as const }
+    : { initial: { opacity: 0, y: 18 } };
 
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <div className="flex flex-col items-start lg:col-span-7">
-          <motion.p {...enter(0.04)} className="mb-4 text-sm font-semibold text-[var(--accent)]">
-            AI/ML + Software Developer <span className="px-1.5 text-[var(--foreground-muted)]" aria-hidden="true">/</span> CSE Graduate
-          </motion.p>
-          <motion.h1 {...enter(0.12)} className="mb-5 max-w-3xl text-5xl leading-[0.98] text-[var(--foreground)] sm:text-6xl lg:text-7xl">
-            SHIVANANDH V
-          </motion.h1>
-          <motion.p {...enter(0.24)} className="mb-8 max-w-2xl text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg">
-            I work across <strong className="font-semibold text-[var(--foreground)]">AI/ML</strong> and <strong className="font-semibold text-[var(--foreground)]">Full-Stack Development</strong>, using <strong className="font-semibold text-[var(--foreground)]">Python</strong> to build data-driven applications and practical <strong className="font-semibold text-[var(--foreground)]">system software</strong>. My work spans backend development, APIs, databases, and user-facing interfaces, with an emphasis on turning a defined problem into software people can use.
-          </motion.p>
-
-          <motion.div {...enter(0.36)} className="mb-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="#projects"
-              className="group inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-foreground)] transition-colors hover:brightness-95"
-            >
-              <span>View Projects</span>
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </Link>
-            <button
-              type="button"
-              disabled
-              title="Resume PDF will be added"
-              aria-label="Download Resume. Resume PDF will be added."
-              className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--foreground-muted)]"
-            >
-              <Download className="h-4 w-4" />
-              <span>Download Resume</span>
-              <span className="sr-only">Resume PDF will be added</span>
-            </button>
-          </motion.div>
-
-          <motion.div {...enter(0.46)} className="flex flex-wrap gap-3">
-            <a
-              href="https://github.com/KL1student"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              <GithubIcon className="h-4 w-4" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/shivanandh-v-60525a275"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              <LinkedinIcon className="h-4 w-4" aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-          </motion.div>
-
-          <motion.div {...enter(0.54)} className="mt-8 border-t border-[var(--border)] pt-4 text-sm text-[var(--foreground-muted)]">
-            Frontend <span aria-hidden="true">·</span> Backend &amp; APIs <span aria-hidden="true">·</span> Data-driven applications <span aria-hidden="true">·</span> ML integrations
-          </motion.div>
+    <>
+      <section
+        aria-labelledby="hero-title"
+        className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pb-10 pt-24 sm:pb-14 sm:pt-28"
+      >
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="hero-orbit absolute -right-32 top-20 h-80 w-80 rounded-full border border-[var(--border)] sm:right-[8%] sm:top-24 sm:h-[28rem] sm:w-[28rem]" />
+          <div className="absolute right-8 top-36 h-48 w-48 rounded-full bg-[var(--accent)] opacity-[0.06] blur-3xl sm:right-[16%] sm:top-40 sm:h-72 sm:w-72" />
         </div>
 
-        <motion.div {...enter(0.3)} className="lg:col-span-5">
-          <div
-            role="img"
-            aria-label="Profile photo placeholder with the initials SV"
-            className="relative mx-auto flex aspect-[4/5] w-full max-w-sm flex-col items-center justify-center overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface-muted)] text-center lg:ml-auto"
-          >
-            <div className="absolute inset-5 border border-[var(--border-active)]" aria-hidden="true" />
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[var(--border-active)] bg-[var(--surface)] text-3xl font-semibold text-[var(--accent)]">
-              SV
-            </div>
-            <FileText className="relative mt-6 h-5 w-5 text-[var(--foreground-muted)]" aria-hidden="true" />
-            <p className="relative mt-2 text-sm font-medium text-[var(--foreground-secondary)]">Profile photo coming soon</p>
+        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:gap-12 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="order-1 flex flex-col items-start lg:col-span-7">
+            <motion.h1
+              id="hero-title"
+              {...reveal}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : 0.16 }}
+              className="max-w-full whitespace-nowrap text-[clamp(2.4rem,9vw,5.25rem)] leading-none tracking-[-0.055em] text-[var(--foreground)] lg:text-[clamp(3.25rem,5.4vw,5.25rem)]"
+            >
+              Shivanandh <span className="text-[var(--accent)]">V.</span>
+            </motion.h1>
+            <motion.p
+              {...reveal}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.08 }}
+              className="mt-3 text-sm font-medium text-[var(--accent)] sm:text-base"
+            >
+              AI/ML Engineer <span aria-hidden="true">·</span> Full-Stack Developer
+            </motion.p>
+            <motion.a
+              {...reveal}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.4 }}
+              href="#intro"
+              className="mt-7 inline-flex min-h-11 items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--foreground-muted)] transition-colors hover:text-[var(--accent)]"
+            >
+              More about me
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-active)] text-[var(--accent)]">
+                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </motion.a>
           </div>
-        </motion.div>
-      </div>
-    </section>
+
+          <motion.div
+            {...reveal}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.2 }}
+            className="order-2 mx-auto w-full max-w-[17rem] sm:max-w-[21rem] lg:col-span-5 lg:max-w-sm"
+          >
+            <div
+              role="img"
+              aria-label="Portrait area"
+              className="portrait-stage relative aspect-[4/4.5] overflow-hidden rounded-[1.4rem] border border-[var(--border-active)] p-4 sm:rounded-[1.8rem] sm:p-5"
+            >
+              <div className="absolute inset-3 rounded-[1rem] border border-[var(--border-active)]/70 sm:inset-4 sm:rounded-[1.3rem]" aria-hidden="true" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span aria-hidden="true" className="font-serif text-7xl tracking-[-0.08em] text-[var(--accent)] sm:text-8xl">SV</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section
+        id="intro"
+        aria-labelledby="intro-title"
+        className="intro-section relative flex scroll-mt-24 items-center overflow-hidden py-24 sm:py-32"
+      >
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="intro-layout relative grid gap-8 border-y border-[var(--border)] py-10 sm:py-14 lg:grid-cols-[0.7fr_2fr] lg:gap-16 lg:py-16">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.82, x: -18 }}
+              whileInView={{ opacity: 1, scale: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="intro-index relative flex items-center gap-4 lg:flex-col lg:items-start lg:justify-between"
+              aria-hidden="true"
+            >
+              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[var(--accent)]">01 / ABOUT</span>
+              <span className="font-serif text-7xl leading-none tracking-[-0.08em] text-[var(--accent)]/25 sm:text-8xl lg:text-9xl">01</span>
+            </motion.div>
+
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 34, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-3xl self-center"
+            >
+              <h2 id="intro-title" className="max-w-2xl text-3xl leading-tight tracking-[-0.035em] text-[var(--foreground)] sm:text-4xl md:text-5xl">
+                I build machine-learning tools and web applications.
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg">
+                My work spans computer vision, language models, and full-stack development.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href="#projects"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-foreground)] transition-transform hover:-translate-y-0.5"
+                >
+                  View projects
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/#contact"
+                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--border-active)] bg-[var(--surface)]/70 px-5 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  Get in touch
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

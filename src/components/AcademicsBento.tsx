@@ -14,12 +14,12 @@ export function AcademicsBento() {
     <section id="academics" className="py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-14">
+        <div className="mb-12">
           <div className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-2">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>Academic Background</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
             Education
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl">
