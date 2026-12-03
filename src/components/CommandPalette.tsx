@@ -46,6 +46,13 @@ export function CommandPalette() {
     },
     {
       type: "Navigation",
+      title: "Jump to Education & Project Timeline",
+      sub: "Schools, degree, projects, and internship",
+      action: () => scrollToSection("journey"),
+      icon: GraduationCap
+    },
+    {
+      type: "Navigation",
       title: "Jump to Achievements & Milestones",
       sub: "Certifications and event leadership",
       action: () => scrollToSection("achievements"),
@@ -146,15 +153,20 @@ export function CommandPalette() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-md">
+    <div className="command-palette-overlay fixed inset-0 z-50 flex items-start justify-center px-4 pt-20">
       {/* Backdrop click to close */}
-      <div className="fixed inset-0" onClick={closePalette} />
+      <div className="command-palette-scrim fixed inset-0" onClick={closePalette} />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-xl rounded-2xl bg-[var(--bg-body)]/95 border border-[var(--border-active)] shadow-2xl overflow-hidden z-10">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search projects and site navigation"
+        className="command-palette-panel relative z-10 w-full max-w-xl overflow-hidden rounded-2xl"
+      >
         {/* Search Header */}
-        <div className="flex items-center px-4 py-3.5 border-b border-[var(--border-glass)]">
-          <Search className="w-4 h-4 text-cyan-400 shrink-0 mr-3" />
+        <div className="flex items-center border-b border-[var(--border-glass)] px-4 py-3.5">
+          <Search className="mr-3 h-4 w-4 shrink-0 text-[var(--accent)]" />
           <input
             ref={inputRef}
             type="text"
@@ -165,9 +177,9 @@ export function CommandPalette() {
             }}
             onKeyDown={handleItemNavigation}
             placeholder="Type a command, project, or section..."
-            className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none font-medium"
+            className="flex-1 bg-transparent text-sm font-medium text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none"
           />
-          <kbd className="px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[10px] font-mono text-[var(--text-tertiary)] border border-[var(--border-glass)]">
+          <kbd className="rounded border border-[var(--border-glass)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-tertiary)]">
             ESC
           </kbd>
         </div>
@@ -190,16 +202,16 @@ export function CommandPalette() {
                     closePalette();
                   }}
                   onMouseEnter={() => setSelectedIndex(index)}
-                  className={`w-full p-3 rounded-xl flex items-center justify-between text-left transition-all ${
+                  className={`command-palette-result w-full rounded-xl p-3 flex items-center justify-between text-left transition-colors ${
                     isSelected
-                      ? "bg-cyan-500/10 border border-cyan-500/30 text-[var(--text-primary)]"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
+                      ? "is-selected"
+                      : "text-[var(--text-secondary)]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                        isSelected ? "bg-cyan-500/20 text-cyan-400" : "bg-[var(--bg-surface)] text-[var(--text-tertiary)]"
+                      className={`command-palette-result-icon flex h-8 w-8 items-center justify-center rounded-lg ${
+                        isSelected ? "is-selected" : ""
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -218,8 +230,8 @@ export function CommandPalette() {
                   </div>
 
                   <ArrowRight
-                    className={`w-3.5 h-3.5 transition-transform ${
-                      isSelected ? "text-cyan-400 translate-x-0.5" : "text-[var(--text-tertiary)]"
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      isSelected ? "translate-x-0.5 text-[var(--accent)]" : "text-[var(--text-tertiary)]"
                     }`}
                   />
                 </button>

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, ArrowUpRight } from "lucide-react";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -40,18 +41,31 @@ export function Hero() {
             >
               AI/ML Engineer <span aria-hidden="true">·</span> Full-Stack Developer
             </motion.p>
-            <motion.a
-              {...reveal}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.4 }}
-              href="#intro"
-              className="mt-7 inline-flex min-h-11 items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--foreground-muted)] transition-colors hover:text-[var(--accent)]"
-            >
-              More about me
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-active)] text-[var(--accent)]">
-                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </motion.a>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <motion.a
+                {...reveal}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.4 }}
+                href="#intro"
+                className="inline-flex min-h-11 items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--foreground-muted)] transition-colors hover:text-[var(--accent)]"
+              >
+                More about me
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-active)] text-[var(--accent)]">
+                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </motion.a>
+              <motion.a
+                {...reveal}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.48 }}
+                href="/Shivanandh_V_Resume.pdf"
+                download="Shivanandh_V_Resume.pdf"
+                className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)] transition-colors hover:text-[var(--foreground)]"
+              >
+                Download resume
+                <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+              </motion.a>
+            </div>
           </div>
 
           <motion.div
@@ -61,14 +75,17 @@ export function Hero() {
             className="order-2 mx-auto w-full max-w-[17rem] sm:max-w-[21rem] lg:col-span-5 lg:max-w-sm"
           >
             <div
-              role="img"
-              aria-label="Portrait area"
-              className="portrait-stage relative aspect-[4/4.5] overflow-hidden rounded-[1.4rem] border border-[var(--border-active)] p-4 sm:rounded-[1.8rem] sm:p-5"
+              className="portrait-stage relative aspect-[4/5] overflow-hidden rounded-[1.4rem] border border-[var(--border-active)] p-4 sm:rounded-[1.8rem] sm:p-5"
             >
+              <Image
+                src="/shivanandh-portrait.jpg"
+                alt="Portrait of Shivanandh V"
+                fill
+                priority
+                sizes="(max-width: 640px) 17rem, (max-width: 1024px) 21rem, 24rem"
+                className="object-cover object-[center_35%]"
+              />
               <div className="absolute inset-3 rounded-[1rem] border border-[var(--border-active)]/70 sm:inset-4 sm:rounded-[1.3rem]" aria-hidden="true" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span aria-hidden="true" className="font-serif text-7xl tracking-[-0.08em] text-[var(--accent)] sm:text-8xl">SV</span>
-              </div>
             </div>
           </motion.div>
         </div>

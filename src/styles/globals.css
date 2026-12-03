@@ -140,6 +140,51 @@ h1, h2, h3 {
   border-bottom: 1px solid var(--border);
 }
 
+.command-palette-scrim {
+  background: rgb(18 24 20 / 46%);
+}
+
+.command-palette-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-active);
+  box-shadow: 0 24px 70px rgb(18 24 20 / 24%);
+}
+
+.command-palette-result {
+  border: 1px solid transparent;
+}
+
+.command-palette-result:hover:not(.is-selected) {
+  background: var(--surface-muted);
+}
+
+.command-palette-result.is-selected {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  color: var(--foreground);
+}
+
+.command-palette-result-icon {
+  background: var(--surface-muted);
+  color: var(--foreground-muted);
+}
+
+.command-palette-result-icon.is-selected {
+  background: color-mix(in srgb, var(--accent) 17%, var(--surface));
+  color: var(--accent);
+}
+
+.architecture-node-scroller {
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--border-active) transparent;
+  scrollbar-width: thin;
+}
+
+.architecture-node-scroller::-webkit-scrollbar {
+  display: block;
+  height: 6px;
+}
+
 .portrait-stage {
   background:
     radial-gradient(ellipse at 55% 40%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 52%),

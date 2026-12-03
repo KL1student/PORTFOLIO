@@ -42,6 +42,7 @@ export function Navigation() {
     { label: "Experience", href: "/#experience" },
     { label: "Projects", href: "/#projects" },
     { label: "Academics", href: "/#academics" },
+    { label: "Timeline", href: "/#journey" },
     { label: "Achievements", href: "/#achievements" },
     { label: "Contact", href: "/#contact" }
   ];

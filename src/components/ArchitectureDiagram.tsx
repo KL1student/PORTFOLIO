@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "@/types";
 
 interface ArchitectureDiagramProps {
@@ -12,13 +13,63 @@ interface ArchitectureDiagramProps {
 export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
   const reduceMotion = useReducedMotion();
   const [activeNode, setActiveNode] = useState(project.archNodes[0]?.id);
+  const nodeRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const selectedNode = project.archNodes.find((node) => node.id === activeNode) ?? project.archNodes[0];
+  const activeIndex = Math.max(0, project.archNodes.findIndex((node) => node.id === selectedNode?.id));
+
+  const selectNode = (index: number, moveFocus = false) => {
+    const node = project.archNodes[index];
+    if (!node) return;
+
+    setActiveNode(node.id);
+    if (moveFocus) {
+      nodeRefs.current[index]?.focus();
+      nodeRefs.current[index]?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  };
+
+  const handleNodeKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number;
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = Math.min(index + 1, project.archNodes.length - 1);
+        break;
+      case "ArrowLeft":
+        nextIndex = Math.max(index - 1, 0);
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = project.archNodes.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    selectNode(nextIndex, true);
+  };
 
   if (!selectedNode) return null;
 
   return (
     <div className="architecture-flow">
-      <div className="flex items-stretch gap-2 overflow-x-auto px-1 py-2 no-scrollbar sm:gap-3">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="text-xs text-[var(--foreground-muted)]">
+          Use the arrow keys or controls to explore each step.
+        </p>
+      </div>
+      <div
+        role="toolbar"
+        aria-label="Architecture steps"
+        aria-orientation="horizontal"
+        className="architecture-node-scroller flex items-stretch gap-2 overflow-x-auto px-1 py-2 sm:gap-3"
+      >
         {project.archNodes.map((node, index) => (
           <motion.div
             key={node.id}
@@ -28,10 +79,15 @@ export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
             className="flex shrink-0 items-center gap-2 sm:gap-3"
           >
             <button
+              ref={(element) => {
+                nodeRefs.current[index] = element;
+              }}
               type="button"
+              tabIndex={activeIndex === index ? 0 : -1}
               onMouseEnter={() => setActiveNode(node.id)}
               onFocus={() => setActiveNode(node.id)}
               onClick={() => setActiveNode(node.id)}
+              onKeyDown={(event) => handleNodeKeyDown(event, index)}
               aria-pressed={activeNode === node.id}
               aria-label={`Explain ${node.label}`}
               data-tone={index % 6}
@@ -60,6 +116,29 @@ export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
             )}
           </motion.div>
         ))}
+      </div>
+      <div className="mt-2 flex items-center justify-end gap-1">
+        <button
+          type="button"
+          aria-label="Previous architecture step"
+          disabled={activeIndex === 0}
+          onClick={() => selectNode(activeIndex - 1, true)}
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <span className="min-w-12 text-center font-mono text-[10px] text-[var(--foreground-muted)]" aria-live="polite">
+          {activeIndex + 1} / {project.archNodes.length}
+        </span>
+        <button
+          type="button"
+          aria-label="Next architecture step"
+          disabled={activeIndex === project.archNodes.length - 1}
+          onClick={() => selectNode(activeIndex + 1, true)}
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
 
       <motion.div

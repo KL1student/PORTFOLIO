@@ -1,15 +1,15 @@
 const skillGroups = [
   {
     category: "Languages",
-    skills: ["Python", "JavaScript", "Java", "C", "SQL"]
+    skills: ["Python", "JavaScript (ES6+)", "Java", "SQL", "C", "PHP"]
   },
   {
     category: "Web development",
-    skills: ["React", "Vite", "HTML", "CSS", "Node.js", "Express.js", "REST APIs", "SSE", "JWT"]
+    skills: ["React", "Vite", "Node.js", "Express.js", "REST APIs", "JWT", "SSE", "HTML5", "CSS3"]
   },
   {
     category: "Machine learning",
-    skills: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "OpenCV", "Pandas", "NumPy", "XLM-RoBERTa", "XGBoost", "Google Gemini 2.5 Flash"]
+    skills: ["PyTorch", "Hugging Face Transformers", "XLM-RoBERTa", "XGBoost", "OpenCV", "TensorFlow", "Keras", "NLP", "Computer Vision", "Google Gemini API", "Prompt Engineering"]
   },
   {
     category: "Databases",
@@ -17,7 +17,7 @@ const skillGroups = [
   },
   {
     category: "Tools",
-    skills: ["Git", "GitHub", "Docker (Basic)", "AWS (Basic)", "Apache", "Streamlit", "Tkinter"]
+    skills: ["Git", "GitHub", "Docker (Basic)", "AWS (Basic)", "Streamlit", "Tkinter"]
   }
 ];
 

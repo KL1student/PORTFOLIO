@@ -6,6 +6,7 @@ import { GithubIcon } from "@/components/Icons";
 import { ImpactMetrics } from "@/components/ImpactMetrics";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ProjectChallenges } from "@/components/ProjectChallenges";
+import { ProjectPageTransition } from "@/components/ProjectPageTransition";
 import { Footer } from "@/components/Footer";
 
 export async function generateStaticParams() {
@@ -42,7 +43,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="flex min-h-screen flex-col justify-between pb-12 pt-28">
-      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <ProjectPageTransition routeKey={project.id}>
         <Link
           href="/#projects"
           className="mb-7 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[var(--foreground-secondary)] transition-colors hover:text-[var(--accent)]"
@@ -151,8 +152,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </section>
 
+          <section id="constraints" aria-labelledby="constraints-title" className="scroll-mt-24">
+            <SectionHeading id="constraints-title" number="05" title="Scope & constraints" />
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {project.caseStudy.constraints.map((constraint) => (
+                <li
+                  key={constraint}
+                  className="apple-card flex items-start gap-3 p-5 text-sm leading-relaxed text-[var(--foreground-secondary)]"
+                >
+                  <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] font-mono text-xs font-semibold text-[var(--accent)]">
+                    !
+                  </span>
+                  {constraint}
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section id="architecture" aria-labelledby="architecture-title" className="scroll-mt-24">
-            <SectionHeading id="architecture-title" number="05" title="Architecture" />
+            <SectionHeading id="architecture-title" number="06" title="Architecture" />
             <div className="apple-card p-4 sm:p-6">
               <p className="mb-5 max-w-4xl leading-relaxed text-[var(--foreground-secondary)]">
                 {project.archDesc}
@@ -162,7 +180,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
 
           <section id="technology-stack" aria-labelledby="technology-title" className="scroll-mt-24">
-            <SectionHeading id="technology-title" number="06" title="Technology" />
+            <SectionHeading id="technology-title" number="07" title="Technology" />
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {project.caseStudy.techStack.map((group) => (
                 <article key={group.category} className="apple-card p-5">
@@ -209,7 +227,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <ChevronRight className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
           </Link>
         </nav>
-      </main>
+      </ProjectPageTransition>
 
       <Footer />
     </div>

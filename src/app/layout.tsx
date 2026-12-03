@@ -48,7 +48,7 @@ export default function RootLayout({
           <Navigation />
 
           {/* Main Application Container */}
-          <main id="top" className="relative z-10">{children}</main>
+          <div id="top" className="relative z-10">{children}</div>
 
           <ChatAssistantLauncher />
 

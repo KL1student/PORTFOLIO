@@ -25,6 +25,7 @@ export interface ProjectCaseStudy {
   contribution: string;
   implementation: { area: string; details: string }[];
   features: string[];
+  constraints: string[];
   techStack: { category: string; tools: string[] }[];
 }
 

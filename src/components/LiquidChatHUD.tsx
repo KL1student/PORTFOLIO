@@ -84,6 +84,7 @@ function getResponse(query: string, project: (typeof projectsData)[string] | und
     { words: ["about", "skills", "technical skills", "profile"], id: "about", label: "Go to profile and skills" },
     { words: ["contact", "email", "hire", "reach"], id: "contact", label: "Go to contact" },
     { words: ["education", "degree", "coursework", "academic"], id: "academics", label: "Go to education" },
+    { words: ["timeline", "journey"], id: "journey", label: "Go to education and project timeline" },
     { words: ["experience", "internship", "infosys"], id: "experience", label: "Go to experience" },
     { words: ["achievement", "certification", "leadership"], id: "achievements", label: "Go to certifications and leadership" },
     { words: ["projects", "all projects"], id: "projects", label: "Browse projects" }

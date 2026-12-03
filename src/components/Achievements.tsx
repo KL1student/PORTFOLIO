@@ -35,12 +35,28 @@ export function Achievements() {
       bg: "bg-blue-500/10 border-blue-500/20"
     },
     {
+      title: "Paper accepted, ICACA 2026",
+      issuer: "FISAT",
+      desc: "Research on multilingual mental health AI using cross-lingual transformers.",
+      icon: Sparkles,
+      color: "text-purple-400",
+      bg: "bg-purple-500/10 border-purple-500/20"
+    },
+    {
       title: "Core Coordinator, Teranis’25",
       issuer: "Leadership",
       desc: "Coordinated more than 30 events for over 750 participants.",
       icon: Trophy,
       color: "text-amber-400",
       bg: "bg-amber-500/10 border-amber-500/20"
+    },
+    {
+      title: "Community Co-Lead",
+      issuer: "TinkerHub and AWS Community",
+      desc: "Co-led student technology communities.",
+      icon: GitCommit,
+      color: "text-cyan-400",
+      bg: "bg-cyan-500/10 border-cyan-500/20"
     }
   ];
 

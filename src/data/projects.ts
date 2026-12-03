@@ -8,9 +8,9 @@ export const projectsData: Record<string, Project> = {
     tagline:
       "2025–2026. A multilingual mental health support application built with React, Vite, Node.js, and Express. It combines Google Gemini 2.5 Flash, persistent chat history, safety guardrails, and text and speech emotion recognition.",
     metrics: [
-      { value: "Gemini 2.5 Flash", label: "LLM integration with prompt engineering and safety guardrails" },
-      { value: "SSE", label: "Streamed conversational responses from backend to frontend" },
-      { value: "XLM-RoBERTa + XGBoost", label: "Text and speech emotion recognition" }
+      { value: "92.7%", label: "Overall accuracy for text emotion recognition" },
+      { value: "93.6%", label: "Accuracy on regional-language text" },
+      { value: "65%", label: "Accuracy for the XGBoost speech emotion model" }
     ],
     archDesc:
       "React and Vite client with Node.js and Express services: authenticated chat and persistent history, severity-based emotion and crisis analysis, Gemini 2.5 Flash responses, and SSE delivery to the frontend.",
@@ -38,9 +38,14 @@ export const projectsData: Record<string, Project> = {
         { area: "Streaming", details: "Server-Sent Events stream generated responses from the backend to the frontend." }
       ],
       features: ["Authentication", "Persistent chat history", "Multilingual conversations", "Streamed responses", "Text and speech emotion recognition", "Severity-based emotion and crisis processing"],
+      constraints: [
+        "Emotion-model performance depends on the training data and supported languages; it is not a clinical diagnosis.",
+        "Generated responses depend on Gemini API availability and network connectivity.",
+        "Crisis signals and safety guardrails are supportive features, not a substitute for professional or emergency care."
+      ],
       techStack: [
         { category: "Frontend", tools: ["React", "Vite"] },
-        { category: "Backend", tools: ["Node.js", "Express.js", "REST APIs", "JWT"] },
+        { category: "Backend", tools: ["Node.js", "Express.js", "REST APIs"] },
         { category: "AI and ML", tools: ["Google Gemini 2.5 Flash", "XLM-RoBERTa", "XGBoost"] },
         { category: "Integration", tools: ["Server-Sent Events", "Prompt engineering", "Safety guardrails"] }
       ]
@@ -53,9 +58,9 @@ export const projectsData: Record<string, Project> = {
     tagline:
       "An interactive Streamlit application for analyzing SAR satellite and aerial images with an oil-spill segmentation model. Upload an image, tune detection and overlay thresholds, and compare the original image, predicted probability mask, and colorized spill overlay alongside a severity estimate.",
     metrics: [
-      { value: "Focal Dice", label: "Loss to address class imbalance and small spill regions" },
-      { value: "Test Time Augmentation", label: "Flips and rotations with prediction fusion" },
-      { value: "IoU · Dice · Precision · Recall", label: "Evaluation metrics used for the segmentation model" }
+      { value: "71%", label: "IoU on the test set" },
+      { value: "83%", label: "Dice score on the test set" },
+      { value: "Focal Dice + TTA", label: "Class-imbalance loss and flip/rotation prediction averaging" }
     ],
     archDesc:
       "Enhanced U-Net segmentation workflow: OpenCV and PIL preprocessing resizes SAR imagery to 320×320, normalizes inputs, processes binary masks, and applies augmentation. Focal Dice Loss addresses class imbalance; flip and rotation TTA predictions are fused before evaluation and interactive Streamlit visualization.",
@@ -86,6 +91,11 @@ export const projectsData: Record<string, Project> = {
         { area: "Deployment", details: "Streamlit provides interactive SAR image inference and visualization." }
       ],
       features: ["320×320 image preprocessing", "Binary mask processing", "Data augmentation", "Focal Dice Loss", "Flip and rotation TTA with prediction fusion", "Interactive Streamlit inference and visualization"],
+      constraints: [
+        "Input imagery is resized to 320×320, so fine detail beyond that resolution is not retained.",
+        "The reported 71% IoU and 83% Dice scores are test-set results; performance may differ on new regions or sensors.",
+        "Interactive inference depends on the Streamlit app and the quality of the uploaded image."
+      ],
       techStack: [
         { category: "Modeling", tools: ["Python", "PyTorch", "Enhanced U-Net", "Focal Dice Loss"] },
         { category: "Image processing", tools: ["OpenCV", "PIL", "Data augmentation", "Test Time Augmentation"] },
@@ -100,7 +110,7 @@ export const projectsData: Record<string, Project> = {
     tagline:
       "2025. An Indian coin recognition application built with Python, TensorFlow, Keras, OpenCV, and Tkinter. The image-processing workflow prepares coin images for CNN classification and presents predictions in a desktop interface.",
     metrics: [
-      { value: "92%", label: "Classification accuracy reported in the project resume" },
+      { value: "95.44%", label: "Test accuracy for Indian coin detection and classification" },
       { value: "1,500+", label: "Coin images in the dataset" },
       { value: "TensorFlow · Keras", label: "CNN development and model integration" }
     ],
@@ -128,6 +138,11 @@ export const projectsData: Record<string, Project> = {
         { area: "Interface", details: "Tkinter provides a desktop UI for image-based coin classification." }
       ],
       features: ["Coin image preprocessing", "Data augmentation", "CNN-based coin classification", "Tkinter desktop interface"],
+      constraints: [
+        "The classifier targets Indian coin classes represented in its 1,500+ image dataset; unseen classes may not be recognized.",
+        "Prediction quality can vary with image lighting, angle, occlusion, and resolution.",
+        "The documented interface is a Tkinter desktop app, not a mobile or live-video service."
+      ],
       techStack: [
         { category: "Modeling", tools: ["Python", "TensorFlow", "Keras", "CNN"] },
         { category: "Image processing", tools: ["OpenCV", "Preprocessing", "Data augmentation"] },
@@ -167,13 +182,18 @@ export const projectsData: Record<string, Project> = {
         { area: "Frontend", details: "HTML, CSS, and JavaScript provide navigation, dynamic form inputs, and inventory record displays." },
         { area: "Backend", details: "PHP processes user input and forms, executes database queries, and implements create, read, update, and delete operations." },
         { area: "Database", details: "MySQL relational schemas manage items, categories, and stock updates." },
-        { area: "Development workflow", details: "Git tracks source changes and keeps the project organized; Apache is part of the listed technology stack." }
+        { area: "Development workflow", details: "Git tracks source changes and keeps the project organized." }
       ],
       features: ["Product management", "Category management", "Stock level tracking", "Inventory transaction management", "Responsive inventory records"],
+      constraints: [
+        "The documented scope covers product, category, stock, and transaction workflows; multi-warehouse and ERP integrations are not included.",
+        "The application requires a configured PHP web server and MySQL database.",
+        "Concurrency and load behavior for multiple simultaneous users have not been benchmarked."
+      ],
       techStack: [
         { category: "Frontend", tools: ["HTML5", "CSS3", "JavaScript"] },
         { category: "Backend and database", tools: ["PHP", "MySQL", "CRUD operations"] },
-        { category: "Tools", tools: ["Apache", "Git"] }
+        { category: "Tools", tools: ["Git"] }
       ]
     },
   },
@@ -212,6 +232,11 @@ export const projectsData: Record<string, Project> = {
         { area: "Interface", details: "HTML and CSS present transaction entry, spending breakdowns, and balance projections." }
       ],
       features: ["Income and expense records", "Transaction categories", "Balance calculations", "Spending breakdowns", "Persistent browser storage"],
+      constraints: [
+        "Transactions are stored in browser LocalStorage, so they do not sync across devices or browsers.",
+        "There is no server-side backup; clearing browser storage can remove saved records.",
+        "The documented scope is single-browser tracking without accounts or shared ledgers."
+      ],
       techStack: [
         { category: "Application", tools: ["JavaScript", "DOM events"] },
         { category: "Interface", tools: ["HTML", "CSS"] },
@@ -254,6 +279,11 @@ export const projectsData: Record<string, Project> = {
         { area: "Deployment", details: "The project uses Vercel as its deployment platform." }
       ],
       features: ["Featured title area", "Category-based content rows", "Responsive catalog layout", "Video preview interface"],
+      constraints: [
+        "The documented project is a front-end catalog and preview interface; it does not describe a streaming backend or subscriber accounts.",
+        "Catalog and preview availability depend on the data and media assets supplied to the interface.",
+        "Playback, content licensing, and production-scale streaming are outside the documented scope."
+      ],
       techStack: [
         { category: "Frontend", tools: ["HTML5", "CSS3", "JavaScript"] },
         { category: "Media interface", tools: ["Category rows", "HTML video"] },
