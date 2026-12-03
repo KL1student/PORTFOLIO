@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>"
   },
   metadataBase: new URL("https://shivanandhv.vercel.app"),
+  verification: {
+    google: "HgOjVJSBB46SAGKJu5chjfnGI2MvU3FEtKjaVEb1GTA",
+},
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
