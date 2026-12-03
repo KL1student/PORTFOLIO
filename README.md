@@ -30,9 +30,9 @@ The contact form sends submissions through Formspree to the recipient configured
 1. Create a form in Formspree and set its recipient to `shivanandhv4@gmail.com`.
 2. Copy the form endpoint and add it to the root `.env.local` file:
 
-	```env
-	NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
-	```
+   ```env
+   NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
+   ```
 
 3. Restart the development server. For deployment, add the same variable in your hosting provider's environment settings and rebuild/redeploy.
 
