@@ -39,7 +39,15 @@ export function Hero() {
               transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.08 }}
               className="mt-3 text-sm font-medium text-[var(--accent)] sm:text-base"
             >
-              AI/ML Engineer <span aria-hidden="true">·</span> Full-Stack Developer
+              Software Developer <span aria-hidden="true">·</span> AI/ML <span aria-hidden="true">·</span> Full Stack
+            </motion.p>
+            <motion.p
+              {...reveal}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.24 }}
+              className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg"
+            >
+              I build AI-powered applications, backend systems, and practical software with Python, React, and Node.js.
             </motion.p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <motion.a

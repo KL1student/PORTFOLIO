@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 type Theme = "dark" | "light";
 
@@ -11,20 +11,13 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-const THEME_CHANGE_EVENT = "theme-change";
-
-function subscribeToTheme(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(THEME_CHANGE_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
-  };
-}
-
 function getThemeSnapshot(): Theme {
-  const savedTheme = localStorage.getItem("shivanandh-theme");
-  return savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+  try {
+    const savedTheme = window.localStorage.getItem("shivanandh-theme");
+    return savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+  } catch {
+    return "light";
+  }
 }
 
 function getServerThemeSnapshot(): Theme {
@@ -32,11 +25,16 @@ function getServerThemeSnapshot(): Theme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const theme = useSyncExternalStore(
-    subscribeToTheme,
-    getThemeSnapshot,
-    getServerThemeSnapshot
-  );
+  const [theme, setThemeState] = useState<Theme>(getServerThemeSnapshot);
+
+  useEffect(() => {
+    queueMicrotask(() => setThemeState(getThemeSnapshot()));
+    const handleThemeChange = () => setThemeState(getThemeSnapshot());
+    window.addEventListener("storage", handleThemeChange);
+    return () => {
+      window.removeEventListener("storage", handleThemeChange);
+    };
+  }, []);
 
   const applyTheme = (t: Theme) => {
     const root = document.documentElement;
@@ -55,8 +53,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const setTheme = (newTheme: Theme) => {
-    localStorage.setItem("shivanandh-theme", newTheme);
-    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    try {
+      window.localStorage.setItem("shivanandh-theme", newTheme);
+    } catch {
+      // Storage can be unavailable in privacy modes; the in-memory theme still works.
+    }
+    setThemeState(newTheme);
   };
 
   const toggleTheme = () => {

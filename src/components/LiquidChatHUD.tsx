@@ -61,11 +61,19 @@ export interface LiquidChatHUDProps {
 
 function findProjectFromQuery(query: string) {
   const normalized = query.toLowerCase();
-  return Object.values(projectsData).find((project) =>
-    [project.id, project.title, ...project.caseStudy.techStack.flatMap((group) => group.tools), ...project.aliases].some((term) =>
-      normalized.includes(term.toLowerCase())
-    )
-  );
+  const ranked = Object.values(projectsData).map((project) => {
+    const terms = [project.id, project.title, ...project.aliases];
+    const score = terms.reduce((total, term) => {
+      const normalizedTerm = term.toLowerCase();
+      if (normalized.includes(normalizedTerm)) return total + normalizedTerm.length;
+      return total;
+    }, 0);
+    return { project, score };
+  }).filter((candidate) => candidate.score > 0).sort((a, b) => b.score - a.score);
+
+  if (ranked.length === 0) return undefined;
+  if (ranked.length > 1 && ranked[0].score === ranked[1].score) return undefined;
+  return ranked[0].project;
 }
 
 function getResponse(query: string, project: (typeof projectsData)[string] | undefined) {

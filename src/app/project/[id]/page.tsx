@@ -8,6 +8,7 @@ import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ProjectChallenges } from "@/components/ProjectChallenges";
 import { ProjectPageTransition } from "@/components/ProjectPageTransition";
 import { Footer } from "@/components/Footer";
+import type { Metadata } from "next";
 
 export async function generateStaticParams() {
   return Object.keys(projectsData).map((id) => ({ id }));
@@ -15,6 +16,25 @@ export async function generateStaticParams() {
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = projectsData[id];
+  if (!project) return {};
+
+  return {
+    title: `${project.title} | Shivanandh V`,
+    description: project.tagline,
+    alternates: { canonical: `/project/${project.id}` },
+    openGraph: {
+      type: "article",
+      url: `/project/${project.id}`,
+      title: project.title,
+      description: project.tagline,
+      images: [{ url: "/shivanandh-portrait.jpg", alt: project.title }]
+    }
+  };
 }
 
 function SectionHeading({ number, title, id }: { number: string; title: string; id?: string }) {

@@ -32,6 +32,23 @@ export const metadata: Metadata = {
   authors: [{ name: "Shivanandh V", url: "https://github.com/KL1student" }],
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>"
+  },
+  metadataBase: new URL("https://shivanandhv.vercel.app"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    title: "Shivanandh V | AI/ML & Full-Stack Developer",
+    description: "AI/ML systems and full-stack applications by Shivanandh V.",
+    siteName: "Shivanandh V Portfolio",
+    images: [{ url: "/shivanandh-portrait.jpg", width: 1024, height: 1280, alt: "Shivanandh V" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shivanandh V | AI/ML & Full-Stack Developer",
+    description: "AI/ML systems and full-stack applications by Shivanandh V.",
+    images: ["/shivanandh-portrait.jpg"]
   }
 };
 

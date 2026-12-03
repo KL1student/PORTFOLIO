@@ -17,10 +17,24 @@ export function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const form = e.currentTarget;
+    const name = (form.elements.namedItem("name") as HTMLInputElement | null)?.value.trim();
+    const email = (form.elements.namedItem("_replyto") as HTMLInputElement | null)?.value.trim();
+    const subject = (form.elements.namedItem("_subject") as HTMLInputElement | null)?.value.trim();
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement | null)?.value.trim();
+    if (!name || !email || !subject || !message) {
+      setSubmitError("Please complete every field with text, not only spaces.");
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError(null);
 
     const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
 
     try {
       if (!endpoint) {
@@ -30,8 +44,9 @@ export function ContactForm() {
 
       const response = await fetch(endpoint, {
         method: "POST",
-        body: new FormData(e.currentTarget),
-        headers: { Accept: "application/json" }
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        signal: controller.signal
       });
 
       if (!response.ok) {
@@ -41,9 +56,14 @@ export function ContactForm() {
 
       setSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch {
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        setSubmitError("The request timed out. Please check your connection and try again.");
+        return;
+      }
       setSubmitError("Your message could not be sent. Please check your connection or email me directly.");
     } finally {
+      window.clearTimeout(timeoutId);
       setIsSubmitting(false);
     }
   };
@@ -51,8 +71,10 @@ export function ContactForm() {
   const handleQuickPrompt = (prompt: string) => {
     setFormData((prev) => ({
       ...prev,
-      subject: prompt,
-      message: `Hi Shivanandh,\n\nI'd like to connect regarding: "${prompt}". Looking forward to speaking soon!`
+      subject: prev.subject.trim() ? prev.subject : prompt,
+      message: prev.message.trim()
+        ? prev.message
+        : `Hi Shivanandh,\n\nI'd like to connect regarding: "${prompt}". Looking forward to speaking soon!`
     }));
   };
 
@@ -208,6 +230,8 @@ export function ContactForm() {
                         id="contact-name"
                         name="name"
                         required
+                        minLength={2}
+                        maxLength={100}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Ada Lovelace"
@@ -224,6 +248,7 @@ export function ContactForm() {
                         id="contact-email"
                         name="_replyto"
                         required
+                        maxLength={254}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="ada@domain.com"
@@ -241,6 +266,7 @@ export function ContactForm() {
                       id="contact-subject"
                       name="_subject"
                       required
+                      maxLength={160}
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="AI Engineering Collaboration"
@@ -257,6 +283,8 @@ export function ContactForm() {
                       id="contact-message"
                       name="message"
                       required
+                      minLength={10}
+                      maxLength={5000}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Hi Shivanandh, we came across your work on MindMate & Infosys Springboard..."

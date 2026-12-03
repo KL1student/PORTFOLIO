@@ -23,7 +23,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Contact form email delivery
+## Contact form email deliverygh auth login --hostname github.com --git-protocol https --web
+
+gh auth setup-git
+gh auth status
 
 The contact form sends submissions through Formspree to the recipient configured for your Formspree form.
 
@@ -45,6 +48,8 @@ npm run dev      # Start the development server
 npm run lint     # Check the code with ESLint
 npm run build    # Create a production build
 npm run start    # Serve the production build
+npm run lint     # Run ESLint
+npm run test:e2e # Run Playwright browser tests
 ```
 
 To run the production version locally:
