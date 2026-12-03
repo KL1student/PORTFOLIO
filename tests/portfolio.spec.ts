@@ -99,19 +99,67 @@ test("layouts have no horizontal overflow at core widths", async ({ page }) => {
 });
 
 test("theme and portfolio render with blocked storage", async ({ page }) => {
+  const pageErrors: string[] = [];
+
+  page.on("pageerror", (error) => {
+    pageErrors.push(error.message);
+  });
+
   await page.addInitScript(() => {
     Storage.prototype.getItem = () => {
-      throw new DOMException("Storage blocked", "SecurityError");
+      throw new DOMException(
+        "Storage blocked",
+        "SecurityError"
+      );
     };
+
     Storage.prototype.setItem = () => {
-      throw new DOMException("Storage blocked", "SecurityError");
+      throw new DOMException(
+        "Storage blocked",
+        "SecurityError"
+      );
     };
   });
+
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Shivanandh");
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await expect(page.locator("h1"))
+    .toContainText("Shivanandh");
+
+  const darkButton = page.getByRole(
+    "button",
+    {
+      name: "Switch to dark theme",
+    }
+  );
+
+  await expect(darkButton).toBeEnabled();
+
+  await expect(page.locator("html"))
+    .toHaveAttribute("data-theme", "light");
+
+  await darkButton.click();
+
+  await expect(page.locator("html"))
+    .toHaveAttribute("data-theme", "dark");
+
+  const lightButton = page.getByRole(
+    "button",
+    {
+      name: "Switch to light theme",
+    }
+  );
+
+  await expect(lightButton).toBeEnabled();
+
+  await lightButton.click();
+
+  await expect(page.locator("html"))
+    .toHaveAttribute("data-theme", "light");
+
+  expect(pageErrors).toEqual([]);
 });
+
 
 test("project navigation and browser history work", async ({ page }) => {
   await page.goto("/project/mindmate");

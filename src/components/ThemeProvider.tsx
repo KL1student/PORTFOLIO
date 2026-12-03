@@ -1,73 +1,154 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 type Theme = "dark" | "light";
 
 interface ThemeContextType {
   theme: Theme;
+  ready: boolean;
   toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const STORAGE_KEY = "shivanandh-theme";
+
+const ThemeContext = createContext<
+  ThemeContextType | undefined
+>(undefined);
+
 function getThemeSnapshot(): Theme {
   try {
-    const savedTheme = window.localStorage.getItem("shivanandh-theme");
-    return savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+    const savedTheme =
+      window.localStorage.getItem(STORAGE_KEY);
+
+    return savedTheme === "dark" ||
+      savedTheme === "light"
+      ? savedTheme
+      : "light";
   } catch {
     return "light";
   }
 }
 
-function getServerThemeSnapshot(): Theme {
-  return "light";
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+
+  root.setAttribute("data-theme", theme);
+
+  root.classList.toggle(
+    "light",
+    theme === "light"
+  );
+
+  root.classList.toggle(
+    "dark",
+    theme === "dark"
+  );
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getServerThemeSnapshot);
+export function ThemeProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const [theme, setThemeState] =
+    useState<Theme>("light");
+
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    queueMicrotask(() => setThemeState(getThemeSnapshot()));
-    const handleThemeChange = () => setThemeState(getThemeSnapshot());
-    window.addEventListener("storage", handleThemeChange);
+    let cancelled = false;
+
+    queueMicrotask(() => {
+      if (cancelled) return;
+
+      const initialTheme = getThemeSnapshot();
+
+      setThemeState(initialTheme);
+      setReady(true);
+    });
+
+    const handleThemeChange = (
+      event: StorageEvent
+    ) => {
+      if (
+        event.key !== STORAGE_KEY &&
+        event.key !== null
+      ) {
+        return;
+      }
+
+      if (
+        event.newValue === "dark" ||
+        event.newValue === "light"
+      ) {
+        setThemeState(event.newValue);
+      } else {
+        setThemeState("light");
+      }
+    };
+
+    window.addEventListener(
+      "storage",
+      handleThemeChange
+    );
+
     return () => {
-      window.removeEventListener("storage", handleThemeChange);
+      cancelled = true;
+
+      window.removeEventListener(
+        "storage",
+        handleThemeChange
+      );
     };
   }, []);
 
-  const applyTheme = (t: Theme) => {
-    const root = document.documentElement;
-    root.setAttribute("data-theme", t);
-    if (t === "light") {
-      root.classList.add("light");
-      root.classList.remove("dark");
-    } else {
-      root.classList.add("dark");
-      root.classList.remove("light");
-    }
-  };
-
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+    if (ready) {
+      applyTheme(theme);
+    }
+  }, [theme, ready]);
 
   const setTheme = (newTheme: Theme) => {
-    try {
-      window.localStorage.setItem("shivanandh-theme", newTheme);
-    } catch {
-      // Storage can be unavailable in privacy modes; the in-memory theme still works.
-    }
+    if (!ready) return;
+
     setThemeState(newTheme);
+
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        newTheme
+      );
+    } catch {
+      // Theme switching continues even when
+      // persistent browser storage is blocked.
+    }
   };
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
+    if (!ready) return;
+
+    setTheme(
+      theme === "dark" ? "light" : "dark"
+    );
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        ready,
+        toggleTheme,
+        setTheme,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
@@ -75,8 +156,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
 export function useTheme() {
   const context = useContext(ThemeContext);
+
   if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
+    throw new Error(
+      "useTheme must be used within a ThemeProvider"
+    );
   }
+
   return context;
 }

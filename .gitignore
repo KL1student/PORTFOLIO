@@ -2,3 +2,7 @@ node_modules
 .next
 .env*
 *.tsbuildinfo
+# Playwright generated files
+/test-results/
+/playwright-report/
+/playwright/.cache/

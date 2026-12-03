@@ -6,7 +6,7 @@ import { Sun, Moon, Command, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 export function Navigation() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, ready } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -106,6 +106,7 @@ export function Navigation() {
           {/* Theme Switcher */}
           <button
             onClick={toggleTheme}
+            disabled={!ready}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               className="w-9 h-9 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--foreground-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-all"
           >
