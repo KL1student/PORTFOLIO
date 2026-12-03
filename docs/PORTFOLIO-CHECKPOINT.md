@@ -91,6 +91,22 @@ PLAYWRIGHT_BASE_URL=https://shivanandhv.vercel.app npm run test:e2e
 
 GitHub Actions runs `npm run lint`, `npm run build`, and `npm run test:e2e` on pushes and pull requests.
 
+## Verified 2026-12-03
+
+- Public deployment returned HTTP 200 for `/`, `/robots.txt`, `/sitemap.xml`, `/Shivanandh_V_Resume.pdf`, and all six project routes.
+- An unknown route returned HTTP 404.
+- Public GitHub repository probes passed after correcting:
+  - CoinVision: `KL1student/Coinvision-`
+  - Inventory: `KL1student/InventoryManagement`
+- MindMate is not publicly available under the previous repository name, so the project now links to the public GitHub profile and is documented for public-source follow-up.
+- Production response headers included HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, Referrer Policy, and Permissions Policy.
+- Mobile Lighthouse: Performance 89, Accessibility 100, Best Practices 100, SEO 100.
+- Desktop Lighthouse: Performance 100, Accessibility 96, Best Practices 100, SEO 100.
+- Local Playwright: 11 browser checks passed.
+- Production Playwright: 11 browser checks passed.
+- Dependency audit: 0 vulnerabilities.
+- Source secret-pattern scan: no common API key or private-key patterns found.
+
 ## Remaining Production Checklist
 
 ### P0

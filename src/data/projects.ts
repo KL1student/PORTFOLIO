@@ -14,8 +14,8 @@ export const projectsData: Record<string, Project> = {
     ],
     archDesc:
       "React and Vite client with Node.js and Express services: authenticated chat and persistent history, severity-based emotion and crisis analysis, Gemini 2.5 Flash responses, and SSE delivery to the frontend.",
-    githubUrl: "https://github.com/KL1student/MindMate",
-    githubLabel: "GitHub Repository",
+    githubUrl: "https://github.com/KL1student",
+    githubLabel: "GitHub Profile",
     aliases: ["mental health", "chatbot", "multilingual chat"],
     featured: true,
     challengeDetails: "The application combines authentication and persistent chat with a severity-based pipeline for emotion analysis and crisis detection, alongside streamed LLM responses.",
@@ -116,7 +116,7 @@ export const projectsData: Record<string, Project> = {
     ],
     archDesc:
       "Python image-processing pipeline using OpenCV, integrated with a TensorFlow/Keras convolutional neural network and a Tkinter graphical interface for Indian coin classification.",
-    githubUrl: "https://github.com/KL1student/CoinVision",
+    githubUrl: "https://github.com/KL1student/Coinvision-",
     githubLabel: "GitHub Repository",
     aliases: ["coin", "coins", "indian coin"],
     featured: false,
@@ -163,7 +163,7 @@ export const projectsData: Record<string, Project> = {
     ],
     archDesc:
       "PHP application logic processes form input and database queries against MySQL schemas for inventory records and stock updates, with a responsive HTML, CSS, and JavaScript interface.",
-    githubUrl: "https://github.com/KL1student/Inventory-Management-System",
+    githubUrl: "https://github.com/KL1student/InventoryManagement",
     githubLabel: "GitHub Repository",
     aliases: ["inventory", "stock", "products"],
     featured: false,

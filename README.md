@@ -23,10 +23,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Contact form email deliverygh auth login --hostname github.com --git-protocol https --web
-
-gh auth setup-git
-gh auth status
+## Contact form email delivery
 
 The contact form sends submissions through Formspree to the recipient configured for your Formspree form.
 

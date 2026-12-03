@@ -121,3 +121,13 @@ test("project navigation and browser history work", async ({ page }) => {
   await expect(page).toHaveURL(/\/project\/mindmate/);
   await page.goForward();
 });
+
+test("sitemap and robots are publicly available", async ({ request }) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain("Sitemap:");
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("/project/mindmate");
+});
