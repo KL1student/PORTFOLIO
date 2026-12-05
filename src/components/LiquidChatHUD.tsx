@@ -20,11 +20,23 @@ interface ChatAction {
   href: string;
 }
 
+interface ChatProjectOption {
+  title: string;
+  href: string;
+}
+
 interface ChatEntry {
   id: string;
   sender: "user" | "assistant";
   text: string;
   action?: ChatAction;
+  projectOptions?: ChatProjectOption[];
+}
+
+interface ChatResponse {
+  text: string;
+  action?: ChatAction;
+  projectOptions?: ChatProjectOption[];
 }
 
 interface RecognitionAlternative {
@@ -76,7 +88,7 @@ function findProjectFromQuery(query: string) {
   return ranked[0].project;
 }
 
-function getResponse(query: string, project: (typeof projectsData)[string] | undefined) {
+function getResponse(query: string, project: (typeof projectsData)[string] | undefined): ChatResponse {
   const normalized = query.toLowerCase();
   const targetProject = findProjectFromQuery(query);
   const wantsNavigation = /\b(open|go to|navigate|visit|take me)\b/.test(normalized);
@@ -85,6 +97,19 @@ function getResponse(query: string, project: (typeof projectsData)[string] | und
     return {
       text: `Opening the ${targetProject.title} case study.`,
       action: { label: "Open case study", href: `/project/${targetProject.id}` }
+    };
+  }
+
+  if (
+    /^(?:(?:show|list|browse|all)\s+)?projects?$/.test(normalized.trim()) ||
+    /\b(show|list|browse)\b.*\bprojects?\b/.test(normalized)
+  ) {
+    return {
+      text: "Choose a project to open its overview.",
+      projectOptions: Object.values(projectsData).map((item) => ({
+        title: item.title,
+        href: `/project/${item.id}#overview`
+      }))
     };
   }
 
@@ -179,6 +204,7 @@ export function LiquidChatHUD({ isOpen, onClose }: LiquidChatHUDProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<BrowserRecognition | null>(null);
   const messageSequence = useRef(0);
+
   useEffect(() => {
     if (isOpen && !isMinimized) messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isOpen, isMinimized]);
@@ -225,7 +251,8 @@ export function LiquidChatHUD({ isOpen, onClose }: LiquidChatHUDProps) {
       id: `${sequence}-assistant`,
       sender: "assistant",
       text: response.text,
-      action: response.action
+      action: response.action,
+      projectOptions: response.projectOptions
     }]);
     speak(response.text);
   };
@@ -298,13 +325,6 @@ export function LiquidChatHUD({ isOpen, onClose }: LiquidChatHUDProps) {
           {!isMinimized && (
             <>
               <div className="max-h-[min(48vh,360px)] flex-1 space-y-3 overflow-y-auto px-3 py-4" aria-live="polite">
-                {messages.length === 0 && (
-                  <div className="max-w-[92%] rounded-md border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
-                    {activeProject
-                      ? `Ask about your contribution, ${activeProject.title}, its architecture, or the project challenges.`
-                      : "Ask about the projects, technical contributions, experience, education, or contact details. I can also take you directly to a section or case study."}
-                  </div>
-                )}
                 {messages.map((message) => (
                   <div key={message.id} className={`flex flex-col ${message.sender === "user" ? "items-end" : "items-start"}`}>
                     <p className={`max-w-[92%] whitespace-pre-wrap rounded-md border px-3 py-2.5 text-sm leading-relaxed ${message.sender === "user" ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]" : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground-secondary)]"}`}>
@@ -315,8 +335,27 @@ export function LiquidChatHUD({ isOpen, onClose }: LiquidChatHUDProps) {
                         {message.action.label}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     )}
+                    {message.projectOptions?.map((option) => (
+                      <button
+                        key={option.href}
+                        type="button"
+                        aria-label={`Open ${option.title} overview`}
+                        onClick={() => navigate(option.href)}
+                        className="mt-2 flex min-h-10 w-[92%] items-center justify-between gap-3 rounded-md border border-[var(--border)] px-3 py-2 text-left text-xs transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-muted)]"
+                      >
+                        <span className="min-w-0 font-medium text-[var(--foreground-secondary)]">{option.title}</span>
+                        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent)]">
+                          Overview<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 ))}
+                <div className="max-w-[92%] rounded-md border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                  {activeProject
+                    ? `I’m the guide for ${activeProject.title}. Ask about its overview, architecture, technologies, contributions, or challenges.`
+                    : "I’m your portfolio guide. Ask about projects, skills, or experience. Choose Projects below to browse case studies and open an overview."}
+                </div>
                 <div ref={messagesEndRef} />
               </div>
 

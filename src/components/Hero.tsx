@@ -66,7 +66,7 @@ export function Hero() {
                 {...reveal}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.48 }}
-                href="/Shivanandh_V_Resume.pdf"
+                href="/Shivanandh_V_Resume_Portfolio%20(3)%20(1).pdf"
                 download="Shivanandh_V_Resume.pdf"
                 className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)] transition-colors hover:text-[var(--foreground)]"
               >

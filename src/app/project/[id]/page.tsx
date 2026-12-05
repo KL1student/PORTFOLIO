@@ -32,7 +32,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       url: `/project/${project.id}`,
       title: project.title,
       description: project.tagline,
-      images: [{ url: "/shivanandh-portrait.jpg", alt: project.title }]
+      images: [{
+        url: "/portfolio-preview.png",
+        width: 1200,
+        height: 630,
+        alt: `${project.title} — Shivanandh V portfolio`
+      }]
     }
   };
 }

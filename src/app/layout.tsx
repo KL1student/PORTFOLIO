@@ -45,13 +45,18 @@ export const metadata: Metadata = {
     title: "Shivanandh V | AI/ML & Full-Stack Developer",
     description: "AI/ML systems and full-stack applications by Shivanandh V.",
     siteName: "Shivanandh V Portfolio",
-    images: [{ url: "/shivanandh-portrait.jpg", width: 1024, height: 1280, alt: "Shivanandh V" }]
+    images: [{
+      url: "/portfolio-preview.png",
+      width: 1200,
+      height: 630,
+      alt: "Shivanandh V — AI/ML and full-stack developer"
+    }]
   },
   twitter: {
     card: "summary_large_image",
     title: "Shivanandh V | AI/ML & Full-Stack Developer",
     description: "AI/ML systems and full-stack applications by Shivanandh V.",
-    images: ["/shivanandh-portrait.jpg"]
+    images: ["/portfolio-preview.png"]
   }
 };
 

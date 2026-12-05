@@ -39,9 +39,8 @@ export const projectsData: Record<string, Project> = {
       ],
       features: ["Authentication", "Persistent chat history", "Multilingual conversations", "Streamed responses", "Text and speech emotion recognition", "Severity-based emotion and crisis processing"],
       constraints: [
-        "Emotion-model performance depends on the training data and supported languages; it is not a clinical diagnosis.",
-        "Generated responses depend on Gemini API availability and network connectivity.",
-        "Crisis signals and safety guardrails are supportive features, not a substitute for professional or emergency care."
+        "Malayalam speech data was limited, so we collected audio samples from volunteers.",
+        "Gemini API usage limits shaped how we handled requests."
       ],
       techStack: [
         { category: "Frontend", tools: ["React", "Vite"] },
@@ -51,10 +50,10 @@ export const projectsData: Record<string, Project> = {
       ]
     },
   },
-  "oil-spill": {
-    id: "oil-spill",
-    title: "AI-Based Oil Spill Detection from SAR Satellite Imagery",
-    badge: "STREAMLIT · DEEP LEARNING · REMOTE SENSING",
+  infosys: {
+    id: "infosys",
+    title: "Infosys Springboard: Oil Spill Detection",
+    badge: "INFOSYS SPRINGBOARD · DEEP LEARNING · REMOTE SENSING",
     tagline:
       "An interactive Streamlit application for analyzing SAR satellite and aerial images with an oil-spill segmentation model. Upload an image, tune detection and overlay thresholds, and compare the original image, predicted probability mask, and colorized spill overlay alongside a severity estimate.",
     metrics: [
@@ -92,9 +91,7 @@ export const projectsData: Record<string, Project> = {
       ],
       features: ["320×320 image preprocessing", "Binary mask processing", "Data augmentation", "Focal Dice Loss", "Flip and rotation TTA with prediction fusion", "Interactive Streamlit inference and visualization"],
       constraints: [
-        "Input imagery is resized to 320×320, so fine detail beyond that resolution is not retained.",
-        "The reported 71% IoU and 83% Dice scores are test-set results; performance may differ on new regions or sensors.",
-        "Interactive inference depends on the Streamlit app and the quality of the uploaded image."
+        "Heavy class imbalance and small spill regions made training difficult. Focal Dice Loss helped, and the final model reached 71% IoU against our 75% target."
       ],
       techStack: [
         { category: "Modeling", tools: ["Python", "PyTorch", "Enhanced U-Net", "Focal Dice Loss"] },
@@ -139,9 +136,7 @@ export const projectsData: Record<string, Project> = {
       ],
       features: ["Coin image preprocessing", "Data augmentation", "CNN-based coin classification", "Tkinter desktop interface"],
       constraints: [
-        "The classifier targets Indian coin classes represented in its 1,500+ image dataset; unseen classes may not be recognized.",
-        "Prediction quality can vary with image lighting, angle, occlusion, and resolution.",
-        "The documented interface is a Tkinter desktop app, not a mobile or live-video service."
+        "The model sometimes confuses ₹2 and ₹5 coins."
       ],
       techStack: [
         { category: "Modeling", tools: ["Python", "TensorFlow", "Keras", "CNN"] },
@@ -186,9 +181,7 @@ export const projectsData: Record<string, Project> = {
       ],
       features: ["Product management", "Category management", "Stock level tracking", "Inventory transaction management", "Responsive inventory records"],
       constraints: [
-        "The documented scope covers product, category, stock, and transaction workflows; multi-warehouse and ERP integrations are not included.",
-        "The application requires a configured PHP web server and MySQL database.",
-        "Concurrency and load behavior for multiple simultaneous users have not been benchmarked."
+        "As this was my first database project, I kept the schema simple: items, categories, and stock changes."
       ],
       techStack: [
         { category: "Frontend", tools: ["HTML5", "CSS3", "JavaScript"] },
@@ -197,98 +190,4 @@ export const projectsData: Record<string, Project> = {
       ]
     },
   },
-  "finance-tracker": {
-    id: "finance-tracker",
-    title: "Finance Tracker: Personal Finance Web App",
-    badge: "CLIENT-SIDE FINANCIAL TRACKER",
-    tagline:
-      "A browser-based finance tracker for recording transactions, categorizing spending, and tracking balances with LocalStorage persistence.",
-    metrics: [
-      { value: "JavaScript", label: "Client-side transaction and balance logic" },
-      { value: "LocalStorage", label: "Transaction persistence between sessions" },
-      { value: "Categories", label: "Organized income and expense tracking" }
-    ],
-    archDesc:
-      "Event-driven JavaScript transaction pipeline with persistent LocalStorage state synchronization and interactive visual cash-flow metrics.",
-    githubUrl: "https://github.com/KL1student/finance-tracker",
-    githubLabel: "GitHub Repository",
-    aliases: ["finance", "budget", "ledger"],
-    featured: false,
-    challengeDetails: "The first version recalculated totals in several event handlers, so filters and persisted data could disagree. I centralized ledger updates and derived every balance and visualization from that single state source.",
-    archNodes: [
-      { id: "input", label: "Transaction Input", tech: "DOM Events", rationale: "A small event-driven input layer keeps adding income and expenses immediate and predictable." },
-      { id: "ledger", label: "Ledger State", tech: "JavaScript", rationale: "A single transaction ledger gives every chart and balance the same source of truth." },
-      { id: "persist", label: "Persistence", tech: "LocalStorage", rationale: "LocalStorage keeps the ledger available between sessions without requiring a backend for this client-first tool." },
-      { id: "analytics", label: "Analytics UI", tech: "CSS + Charts", rationale: "Derived totals and categories turn raw transactions into decisions users can act on." },
-    ],
-    caseStudy: {
-      overview: "A client-side finance tracker for recording transactions, viewing categorized spending, and tracking balance changes.",
-      problem: "Personal transactions and derived balances need to stay consistent across entry, filtering, and page reloads.",
-      contribution: "Built a browser-based transaction workflow with categorized records, derived balances, visual summaries, and LocalStorage persistence.",
-      implementation: [
-        { area: "Transaction input", details: "JavaScript event handlers collect and validate income and expense entries." },
-        { area: "Ledger state", details: "A transaction list acts as the source for derived balance and category views." },
-        { area: "Persistence", details: "LocalStorage retains transactions between browser sessions." },
-        { area: "Interface", details: "HTML and CSS present transaction entry, spending breakdowns, and balance projections." }
-      ],
-      features: ["Income and expense records", "Transaction categories", "Balance calculations", "Spending breakdowns", "Persistent browser storage"],
-      constraints: [
-        "Transactions are stored in browser LocalStorage, so they do not sync across devices or browsers.",
-        "There is no server-side backup; clearing browser storage can remove saved records.",
-        "The documented scope is single-browser tracking without accounts or shared ledgers."
-      ],
-      techStack: [
-        { category: "Application", tools: ["JavaScript", "DOM events"] },
-        { category: "Interface", tools: ["HTML", "CSS"] },
-        { category: "Persistence and analysis", tools: ["LocalStorage", "Transaction categories"] }
-      ]
-    },
-  },
-  "netflix-clone": {
-    id: "netflix-clone",
-    title: "Netflix Clone: High-Fidelity Streaming UI",
-    badge: "STREAMING UI CLONE",
-    tagline:
-      "A high-fidelity Netflix web application featuring dynamic hero movie carousels, category rows, smooth responsive video preview layouts, and sleek dark mode aesthetics.",
-    metrics: [
-      { value: "Responsive UI", label: "Adaptive streaming catalog layout" },
-      { value: "Vercel", label: "Deployment platform" },
-      { value: "HTML · CSS · JavaScript", label: "Browser-based application stack" }
-    ],
-    archDesc:
-      "Modern HTML5/CSS3/JavaScript single page application deployed on Vercel edge infrastructure with optimized asset caching.",
-    githubUrl: "https://github.com/KL1student/netflix_clone",
-    githubLabel: "GitHub Repository",
-    aliases: ["netflix", "streaming"],
-    featured: false,
-    challengeDetails: "Large poster images caused scroll jank on smaller devices. Lazy loading, smaller responsive assets, and keeping row rendering incremental preserved smooth horizontal carousels without sacrificing visual density.",
-    archNodes: [
-      { id: "catalog", label: "Movie Catalog", tech: "JavaScript", rationale: "Category-driven data keeps the UI extensible as more genres and media endpoints are added." },
-      { id: "rows", label: "Content Rows", tech: "DOM Builder", rationale: "Reusable row construction avoids duplicating markup for every streaming category." },
-      { id: "preview", label: "Preview UI", tech: "HTML5 Video", rationale: "Lightweight previews make the browsing experience feel rich without blocking catalog interaction." },
-      { id: "cdn", label: "Deployment", tech: "Vercel", rationale: "Identifies the hosting platform used for the interface." },
-    ],
-    caseStudy: {
-      overview: "A responsive streaming-service interface with a featured title area, category rows, and video previews.",
-      problem: "Present a large media catalog in a browsable layout that adapts to different screen sizes.",
-      contribution: "Built the browser interface and reusable content rows and used Vercel as its deployment platform.",
-      implementation: [
-        { area: "Catalog", details: "JavaScript organizes media into categories for display." },
-        { area: "Content rows", details: "Reusable row construction presents poster thumbnails by category." },
-        { area: "Preview interface", details: "HTML video support provides preview interaction where available." },
-        { area: "Deployment", details: "The project uses Vercel as its deployment platform." }
-      ],
-      features: ["Featured title area", "Category-based content rows", "Responsive catalog layout", "Video preview interface"],
-      constraints: [
-        "The documented project is a front-end catalog and preview interface; it does not describe a streaming backend or subscriber accounts.",
-        "Catalog and preview availability depend on the data and media assets supplied to the interface.",
-        "Playback, content licensing, and production-scale streaming are outside the documented scope."
-      ],
-      techStack: [
-        { category: "Frontend", tools: ["HTML5", "CSS3", "JavaScript"] },
-        { category: "Media interface", tools: ["Category rows", "HTML video"] },
-        { category: "Deployment", tools: ["Vercel"] }
-      ]
-    },
-  }
 };

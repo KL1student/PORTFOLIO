@@ -52,10 +52,10 @@ const milestones = [
   {
     period: "Nov 2025–Feb 2026",
     category: "Experience",
-    title: "AI/ML Intern — Oil Spill Detection",
+    title: "Infosys Springboard: Oil Spill Detection",
     organization: "Infosys Springboard",
     details: "SAR image segmentation project: 71% IoU and 83% Dice on the test set.",
-    href: "/project/oil-spill",
+    href: "/project/infosys",
   },
 ];
 
